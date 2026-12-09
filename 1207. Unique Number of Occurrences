@@ -1,0 +1,19 @@
+class Solution {
+    public boolean uniqueOccurrences(int[] arr) {
+        HashMap<Integer,Integer> h1 = new HashMap<>();
+        for(int i=0;i<arr.length;i++){
+            h1.put(arr[i],h1.getOrDefault(arr[i],0)+1);
+        }
+       
+
+        for(int num1:h1.keySet()){
+            for(int num2:h1.keySet()){
+                if(num1!=num2 && h1.get(num1).equals(h1.get(num2))){
+                    return false;
+                }
+            }
+           
+        }
+        return true;
+    }
+}
