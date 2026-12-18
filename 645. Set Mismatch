@@ -1,0 +1,20 @@
+class Solution {
+    public int[] findErrorNums(int[] nums) {
+        List<Integer> ans = new ArrayList<>();
+        HashSet<Integer> h1 = new HashSet<>();
+        for(int i=0;i<nums.length;i++){
+            if(!h1.contains(nums[i])){
+                h1.add(nums[i]);
+            }else{
+ ans.add(nums[i]);
+            }
+           
+        }
+        for(int i=1;i<=nums.length;i++){
+            if(!h1.contains(i)){
+                ans.add(i);
+            }
+        }
+        return ans.stream().mapToInt(Integer::intValue).toArray();
+    }
+}
