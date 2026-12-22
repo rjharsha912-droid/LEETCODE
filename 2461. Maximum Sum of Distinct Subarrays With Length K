@@ -1,0 +1,27 @@
+class Solution {
+    public long maximumSubarraySum(int[] nums, int k) {
+        int lft = 0;
+        long sum = 0;
+        long max = 0;
+        HashSet<Integer> h1 = new HashSet<>();
+        for(int right=0;right<nums.length;right++){
+            while(h1.contains(nums[right])){
+                sum = sum - nums[lft];
+                h1.remove(nums[lft]);
+                lft++;
+            }
+                h1.add(nums[right]);
+sum = sum+nums[right];
+
+            if(right-lft+1==k){
+                max = Math.max(sum,max);
+                 sum = sum - nums[lft];
+                h1.remove(nums[lft]);
+                lft++;
+            }
+
+            }
+        return max;    
+        }
+        
+    }
